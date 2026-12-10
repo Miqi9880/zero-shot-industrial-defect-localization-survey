@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="762" viewBox="0 0 1060 762" role="img" aria-labelledby="title desc">
+<title id="title">从整图图文匹配到工业缺陷定位</title>
+<desc id="desc">按正式发表年份排列代表论文，五篇核心文献用实心圆标示。各行列出同年工作及其技术选择，横线仅用于分隔年份。</desc>
+<rect width="1060" height="762" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#182e38">
+<text x="30" y="50" font-size="30" font-weight="bold">从整图图文匹配到工业缺陷定位</text>
+<rect x="27" y="74" width="1006" height="40" rx="4" fill="#eaf2f1"/>
+<text x="46" y="101" font-size="20" font-weight="bold">发表年份</text>
+<text x="166" y="101" font-size="20" font-weight="bold">研究问题</text>
+<text x="466" y="101" font-size="20" font-weight="bold">代表工作</text>
+<text x="640" y="101" font-size="20" font-weight="bold">技术选择</text>
+<g id="year-2021">
+<text x="46" y="167" font-size="24" fill="#28525b" font-weight="bold">2021</text>
+<text x="166" y="154" font-size="20">如何用文字指定</text>
+<text x="166" y="181" font-size="20">待识别的类别？</text>
+<g id="CLIP"><circle cx="443" cy="159" r="6.3" fill="white" stroke="#425461" stroke-width="2"/><text x="466" y="166" font-size="21" font-weight="bold">CLIP</text><text x="640" y="166" font-size="21">通过图文对比学习建立共享嵌入空间</text></g>
+<path d="M28 204H1032" stroke="#cbd8d8" stroke-width="1"/>
+</g>
+<g id="year-2023">
+<text x="46" y="258" font-size="24" fill="#28525b" font-weight="bold">2023</text>
+<text x="166" y="245" font-size="20">如何让状态描述</text>
+<text x="166" y="272" font-size="20">在局部产生响应？</text>
+<g id="WinCLIP"><circle cx="443" cy="250" r="6.3" fill="white" stroke="#425461" stroke-width="2"/><text x="466" y="257" font-size="21" font-weight="bold">WinCLIP</text><text x="640" y="257" font-size="21">在重叠窗口上计算正常与异常分数</text></g>
+<path d="M28 296H1032" stroke="#cbd8d8" stroke-width="1"/>
+</g>
+<g id="year-2024">
+<text x="46" y="366" font-size="24" fill="#28525b" font-weight="bold">2024</text>
+<text x="166" y="353" font-size="20">正常与异常的提示</text>
+<text x="166" y="380" font-size="20">如何跨产品复用？</text>
+<g id="AdaCLIP"><circle cx="443" cy="336.5" r="6.3" fill="#06675e"/><text x="466" y="343.5" font-size="21" font-weight="bold">AdaCLIP</text><text x="640" y="343.5" font-size="21">组合共享静态提示与逐图动态提示</text></g>
+<g id="AnomalyCLIP"><path d="M443 372.5l7 7 -7 7 -7 -7Z" fill="white" stroke="#52606a" stroke-width="1.7"/><text x="466" y="386.5" font-size="21" font-weight="bold">AnomalyCLIP</text><text x="640" y="386.5" font-size="21">学习不依赖产品类别的状态提示</text></g>
+<path d="M28 420H1032" stroke="#cbd8d8" stroke-width="1"/>
+</g>
+<g id="year-2025">
+<text x="46" y="503" font-size="24" fill="#28525b" font-weight="bold">2025</text>
+<text x="166" y="490" font-size="20">怎样描述多样的异常，</text>
+<text x="166" y="517" font-size="20">并辨别局部外观变化？</text>
+<g id="Bayes-PFL"><circle cx="443" cy="452" r="6.3" fill="#06675e"/><text x="466" y="459" font-size="21" font-weight="bold">Bayes-PFL</text><text x="640" y="459" font-size="21">对图像上下文与共享状态建模并采样</text></g>
+<g id="AA-CLIP"><circle cx="443" cy="495" r="6.3" fill="#06675e"/><text x="466" y="502" font-size="21" font-weight="bold">AA-CLIP</text><text x="640" y="502" font-size="21">学习异常语义锚点，再对齐图像块</text></g>
+<g id="FE-CLIP"><circle cx="443" cy="538" r="6.3" fill="#06675e"/><text x="466" y="545" font-size="21" font-weight="bold">FE-CLIP</text><text x="640" y="545" font-size="21">用频率特征与局部频率统计增强视觉表示</text></g>
+<path d="M28 570H1032" stroke="#cbd8d8" stroke-width="1"/>
+</g>
+<g id="year-2026">
+<text x="46" y="640.5" font-size="24" fill="#28525b" font-weight="bold">2026</text>
+<text x="166" y="627.5" font-size="20">怎样按局部内容</text>
+<text x="166" y="654.5" font-size="20">选择变换或提示？</text>
+<g id="MoECLIP"><circle cx="443" cy="611" r="6.3" fill="#06675e"/><text x="466" y="618" font-size="21" font-weight="bold">MoECLIP</text><text x="640" y="618" font-size="21">按图像块特征动态路由至专门化专家</text></g>
+<g id="DLVP-CLIP"><path d="M443 647l7 7 -7 7 -7 -7Z" fill="white" stroke="#52606a" stroke-width="1.7"/><text x="466" y="661" font-size="21" font-weight="bold">DLVP-CLIP</text><text x="640" y="661" font-size="21">提取关键区域特征作为视觉提示</text></g>
+<path d="M28 695H1032" stroke="#cbd8d8" stroke-width="1"/>
+</g>
+<g id="legend" font-size="20">
+<circle cx="51" cy="727" r="6.3" fill="white" stroke="#425461" stroke-width="2"/><text x="67" y="733" >基础文献</text>
+<circle cx="191" cy="727" r="6.3" fill="#06675e"/><text x="207" y="733" >核心研究</text>
+<path d="M331 720l7 7 -7 7 -7 -7Z" fill="white" stroke="#52606a" stroke-width="1.7"/><text x="347" y="733" >补充方法</text>
+<text x="601" y="733" fill="#526168">年份表示发表时间，同年工作并列。</text>
+</g></g></svg>
