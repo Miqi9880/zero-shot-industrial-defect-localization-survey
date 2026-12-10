@@ -27,8 +27,8 @@ Bayes-PFL 将提示构建为可采样的过程。它为正常和异常建立两�
 | 对象 | 主要改动 | 定位信号与辅助组件 | 暂定归类与依据 |
 | --- | --- | --- | --- |
 | Bayes-PFL | 使用逐图上下文分布和共享状态分布生成多组提示 | 辅助域整图标签与掩码。RCA 细化文本后与多层图像块匹配。 | 提示学习。主要新增设计发生在提示分布学习与采样。 [图 2、§3.1–3.5](https://openaccess.thecvf.com/content/CVPR2025/papers/Qu_Bayesian_Prompt_Flow_Learning_for_Zero-Shot_Anomaly_Detection_CVPR_2025_paper.pdf#page=3) |
-| 其他提示学习方法 | 待补 | 待补 | 等精读卡与组内确认。 |
+| AdaCLIP（候选） | 在 CLIP 的视觉和文本两侧加入混合提示，结合跨输入共享的静态提示和逐图生成的动态提示 | 利用辅助数据训练提示与投影。定位时将多层图像块映射到文本空间进行相似度匹配。 | 提示学习。主要改动是混合提示的生成与注入，投影作为定位对齐组件。 [A3 交接材料](https://github.com/Miqi9880/zero-shot-industrial-defect-localization-survey/blob/a/outline-and-references/A3/adaclip-handoff.md) |
 | 局部图文对齐方向 | 待补 | 待补 | 等精读卡与组内确认。 |
 | 局部视觉特征方向 | 待补 | 待补 | 等精读卡与组内确认。 |
 
-交给 C 的第 4 节建议顺序为提示生成、局部图文对齐、局部视觉特征增强。每类先统一说明新增组件、辅助监督如何进入训练、像素分数如何获得，再逐篇提取差异。A 的 AdaCLIP 交接稿提供了混合提示的候选归类依据，待组内确认后再把条目放入分类图。 [AdaCLIP 交接稿](https://github.com/Miqi9880/zero-shot-industrial-defect-localization-survey/blob/a/outline-and-references/A3/adaclip-handoff.md)
+交给 C 的第 4 节建议顺序为提示生成、局部图文对齐、局部视觉特征增强。每类先统一说明新增组件、辅助监督如何进入训练、像素分数如何获得，再逐篇提取差异。AdaCLIP 的候选归类已录入证据表，待组内确认后可加入分类图的提示学习分支。
