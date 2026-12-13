@@ -1,0 +1,32 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\providecommand{\Dtablepath}{tables}
+\counterwithin{table}{section}
+\begin{document}
+\begin{center}
+{\Large\bfseries 零样本工业缺陷定位综述，第 5、6 节协作稿\par}
+\vspace{0.5em}
+{\small D 岗：Tao12354\qquad 2026 年 12 月 13 日，v1.0}
+\end{center}
+\noindent\small 本稿供合稿与互查。实验数值来自文献；未开展本组复测。
+已完成 AI 辅助原文核对，组员人工互查状态见 \texttt{D/cross-check-handoff.md}。\normalsize
+\setcounter{section}{4}
+\input{sections/05-datasets-metrics}
+\input{sections/06-results}
+\clearpage
+\begingroup
+\small\linespread{1.0}\selectfont
+\setlength{\bibsep}{4pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\endgroup
+\end{document}

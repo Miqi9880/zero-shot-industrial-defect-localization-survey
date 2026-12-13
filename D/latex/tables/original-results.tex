@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering\small
+\caption{五篇方法各自原文报告的像素级结果（\%），不作统一协议排名}
+\label{tab:d-original}
+\begin{tabularx}{\linewidth}{lYlrrrr}
+\toprule
+方法 & 辅助集 & 目标集 & AUROC & AP & PRO & max-F1\\
+\midrule
+AdaCLIP & VisA + ClinicDB$^{*}$ & MVTec AD & 88.7 & \textemdash & \textemdash & 43.4\\
+AdaCLIP & MVTec AD + ColonDB$^{*}$ & VisA & 95.5 & \textemdash & \textemdash & 37.7\\
+Bayes-PFL & VisA & MVTec AD & 91.8 & 48.3 & 87.4 & \textemdash\\
+Bayes-PFL & MVTec AD & VisA & 95.6 & 29.8 & 88.9 & \textemdash\\
+AA-CLIP & VisA & MVTec AD & 91.9 & \textemdash & \textemdash & \textemdash\\
+AA-CLIP & MVTec AD & VisA & 95.5 & \textemdash & \textemdash & \textemdash\\
+FE-CLIP & VisA & MVTec AD & 92.6 & \textemdash & 88.3 & \textemdash\\
+FE-CLIP & MVTec AD & VisA & 95.9 & \textemdash & 92.8 & \textemdash\\
+MoECLIP & VisA & MVTec AD & 92.5 & 45.7 & \textemdash & \textemdash\\
+MoECLIP & MVTec AD & VisA & 95.6 & 26.1 & \textemdash & \textemdash\\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\footnotesize 数值来自各篇主表：AdaCLIP、Bayes-PFL、AA-CLIP、MoECLIP 表~1，FE-CLIP 表~2。AA-CLIP 为 full-shot。\textemdash 表示该主表未报告。$^{*}$保留 AdaCLIP 作者更正，刊载搭配及证据见正文与 CSV。
+\end{table}

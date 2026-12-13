@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering\small
+\caption{MoECLIP 表 1 的像素级同文对照（\%）}
+\label{tab:d-moe}
+\begin{tabularx}{\linewidth}{lrrrrY}
+\toprule
+方法 & M-AUROC & M-AP & V-AUROC & V-AP & 来源\\
+\midrule
+AdaCLIP & 89.7 & 43.0 & 95.5 & 28.6 & 该文重训\\
+AA-CLIP & 91.6 & 45.4 & 94.7 & 24.2 & 该文重训\\
+Bayes-PFL & 91.9 & 48.4 & 95.5 & 29.2 & 官方权重评测\\
+MoECLIP & 92.5 & 45.7 & 95.6 & 26.1 & 作者原文\\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\footnotesize M、V 分别表示 MVTec AD、VisA；执行者均为 MoECLIP 论文作者。本组未复测，FE-CLIP 未纳入该原表。
+\end{table}

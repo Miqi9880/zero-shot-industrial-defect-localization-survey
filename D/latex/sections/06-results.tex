@@ -1,0 +1,40 @@
+\section{实验结果比较}
+\label{sec:d-results}
+
+\subsection{比较范围与证据组织}
+本节比较 AdaCLIP、Bayes-PFL、AA-CLIP、FE-CLIP 与 MoECLIP 在 MVTec AD、VisA 上的像素级结果。表~\ref{tab:d-original} 摘录各方法原始论文的数值；表~\ref{tab:d-moe} 单列 MoECLIP 论文中的同文对照；表~\ref{tab:d-fe-ablation} 用于分析 FE-CLIP 内部组件。三组证据回答的问题不同：原文表概括已报告结果，同文对照提供更接近共同设置的比较，消融则检验某个方法内部组件的作用。本文未进行本组训练或复测，后续论文作者的重训与官方权重评测均保留执行者和权重来源。
+
+\input{\Dtablepath/original-results}
+
+辅助条件差异首先限制了原文表的排序含义。AdaCLIP 的刊载辅助搭配与作者更正不同：MVTec AD 目标对应的源域由刊载的 VisA+ColonDB 更正为 VisA+ClinicDB；VisA 目标则由 MVTec AD+ClinicDB 更正为 MVTec AD+ColonDB。原文表~1 的数字不随本稿自行改动，表中同时保留更正说明及其来源。\footnote{作者更正见固定代码版本 README：\url{https://github.com/caoyunkang/AdaCLIP/blob/b762ac40c3f33c77e7e513e48cb436f059d456da/README.md}。A 岗提供了刊载、更正和脚本证据的逐项对应。}
+其他方法多以另一工业数据集作辅助源，但训练预算、源划分、参数更新范围和选模流程仍有差别。各行所报骨干属于 ViT-L/14 系列；AdaCLIP、Bayes-PFL、AA-CLIP 与 MoECLIP 记录了 $518\times518$ 输入，FE-CLIP 虽报告 ViT-L/14@336px 骨干，所查正文与补充材料未明确实际输入尺寸，不能将骨干名中的 336 直接填作实际输入。
+
+\subsection{原文结果与辅助样本预算}
+表~\ref{tab:d-original} 中，五篇方法在 MVTec AD 的原文像素 AUROC 为 88.7--92.6，VisA 为 95.5--95.9。该范围只描述选入表格的原文报告，不能据此认定某种结构在共同训练条件下最优。尤其是 AP、PRO、max-F1 不能互相替代，原文未报告的单元格保留为空缺标记，不按零分处理\cite[表~1]{cao2024adaclip,qu2025bayespfl,ma2025aaclip,park2026moeclip}\cite[表~2]{gong2025feclip}。
+
+AA-CLIP 还报告了每类 2、16、64 与全量辅助样本的结果，见表~\ref{tab:d-aa-budget}。这里的 shot 计数属于源域训练预算；目标仍是另一数据集的零样本测试。MVTec AD 的像素 AUROC 随四档预算由 91.0 增至 91.9，VisA 则由 93.4 增至 95.5\cite[\S4.1、表~1]{ma2025aaclip}。这支持在该论文的采样与训练流程下，辅助预算会改变最终定位表现；由于缺少本表对应差值的置信区间，不能将每个小幅增量都解释为统计显著。全量结果与有限辅助样本结果应分别保留，不能用其中一行代表所有 AA-CLIP 设置。
+
+\input{\Dtablepath/aa-budget}
+
+\subsection{MoECLIP 同文对照与指标差异}
+MoECLIP 表~1 的重训标记仅出现在 AdaCLIP 和 AA-CLIP 上；补充材料 \S B.2 进一步说明，这两项按官方代码和配置重训，Bayes-PFL 使用官方预训练权重。补充材料统一了除 WinCLIP 外的骨干，并规定 VisA 目标使用 MVTec AD 训练的权重、其他目标使用 VisA 训练的权重\cite[表~1、补充材料 \S B.2--B.3]{park2026moeclip}。这一对照比混用各篇原文更接近共同设置，但权重形成过程仍不相同；不能写成所有方法均由该文作者重新训练，也不能仅凭统一骨干认定源数据及检查点选择全部一致。FE-CLIP 未纳入该表。
+
+\input{\Dtablepath/moe-comparison}
+
+同一张表内，MoECLIP 对 Bayes-PFL 的 MVTec AD 像素 AUROC 高 0.6 个百分点，AP 低 2.7 个百分点；VisA 的 AUROC 高 0.1 个百分点，AP 低 3.1 个百分点。这表明单一 AUROC 排序不足以概括异常像素召回与误检之间的关系。它不能单独证明某类小缺陷或某一缺陷形态上的优势；后者需要尺度或类型分组的原始评价。
+
+同一方法的原文数字与后续重训结果也需区分。例如 AA-CLIP 在 VisA 的原文全量辅助结果为 95.5，而 MoECLIP 表中重训结果为 94.7；MVTec AD 则分别为 91.9 与 91.6。前后差异可以说明结果对实现与实验条件存在依赖，但没有控制变量的对应实验，不能将差值归因于某一模块，也不能用后续值覆盖原文记录。
+
+\subsection{FE-CLIP 频率模块消融}
+FE-CLIP 表~3 在同一论文内比较卷积适配器、仅 FFE、仅 LFS 和完整双分支模型，见表~\ref{tab:d-fe-ablation}。从卷积对照到完整模型，MVTec AD 的像素 AUROC/PRO 增加 3.6/3.2 个百分点，VisA 增加 1.1/3.0 个百分点。相对 LFS 单分支，双分支的两目标 AUROC 再增加 1.1、0.4 个百分点，PRO 增加 1.2、1.0 个百分点\cite[表~3]{gong2025feclip}。在该消融协议下，两路频率表示合用优于分别使用，支持它们提供互补线索。
+
+\input{\Dtablepath/fe-ablation}
+
+这一结论的边界同样需要保留。表~4 中 FFT 与 DCT 的相对高低随数据集和指标改变，未显示 DCT 在所有设置都更优；\S4.5 又以形变后频谱差异不突出的情形说明频率线索可能不足。因此，更稳妥的判断是频率信息在所测协议中有用，而非某种变换普遍最优，或所有形变缺陷均能被解决。该消融也没有提供按缺陷尺度划分的误检、漏检统计。
+
+\subsection{目标数据使用与结论边界}
+协议核验采用两层记录：论文主表所披露的流程与公开代码可执行的流程。A 的 AdaCLIP 记录显示，公开训练脚本以目标测试掩码计算各类像素 max-F1，并据此保存最佳权重；B 的 Bayes-PFL 记录显示，公开训练读取部分目标类别的标注，阶段一按像素 AP、阶段二按图像 AP 保存参数快照，并在阶段二决定早停。两项主表权重与上述路径的对应关系仍未说明，因此本文记录代码事实，不据此推定所有刊载数字均经相同选模。\footnote{固定核验记录：\href{https://github.com/Miqi9880/zero-shot-industrial-defect-localization-survey/blob/fa9253d24bd3e8721741ba14f1bfda82f9c1463f/A3/adaclip-reading.md}{A 的 AdaCLIP 核验（fa9253d）}；\href{https://github.com/Miqi9880/zero-shot-industrial-defect-localization-survey/blob/4054e8d6441a1cbe5c94c17142b83c197ecd2e9c/B/B-Bayes-PFL-reading.md}{B 的 Bayes-PFL 核验（4054e8d）}。}
+
+C 的 AA-CLIP 核验发现公开脚本逐个评价权重，未实现自动选优；不能把这一事实写成已证实的目标集自动选择最佳检查点。其按目标类别预测分数极值归一化应单独记录为目标评分操作，也不能直接等同于梯度式测试时适配。FE-CLIP 的检查点、早停及独立选参划分未明确披露，且 \S3.2 的可学习局部 FC 与 \S4.2 “仅 FFE/LFS 可学习”需并列保留，实际更新范围尚待确认。MoECLIP 也未在所查设置段明确主表的检查点及早停规则。FE-CLIP 的补充超参数实验和 MoECLIP 的配置对照使用目标基准报告效果，最终选参与独立测试的隔离关系仍未说明。
+
+由此，本节能支持三类判断：各篇在其所报条件下达到相应定位性能；MoECLIP 同表的 AUROC 优势并不同时体现为 AP 优势；FE-CLIP 双频率分支在其消融中体现互补。现有证据不足以给出排除训练预算、权重来源和目标反馈差异后的五方法统一名次，也不足以量化目标选模带来的偏差。第~7 节可沿这三类证据讨论机制与公平性，并将统一源域预算、源域选模及独立目标测试作为进一步验证条件。

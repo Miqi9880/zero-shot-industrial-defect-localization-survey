@@ -1,0 +1,10 @@
+latex/*.aux
+latex/*.bbl
+latex/*.blg
+latex/*.log
+latex/*.out
+latex/*.synctex.gz
+latex/*.xdv
+latex/*.fls
+latex/*.fdb_latexmk
+latex/build/

@@ -1,0 +1,47 @@
+\section{数据集与评价指标}
+\label{sec:d-datasets}
+
+\subsection{工业异常数据集与标注}
+本文以 MVTec AD 和 VisA 为主要评测对象。两者均提供图像状态标签和异常区域的像素标注，因而能够分别评价整图检测与缺陷定位。MVTec AD 包含 10 类物体和 5 类纹理，共 5354 幅图像；原始训练划分的 3629 幅图像均无缺陷，测试划分包含 467 幅正常图像与 1258 幅异常图像。原文另记录了 73 种缺陷及 1888 个标注区域。纹理类别与物体类别具有不同的空间结构，汇报总平均时应同时保留逐类结果，避免平均值掩盖局部失效\cite[表~1、\S3]{bergmann2019mvtecad}。
+
+VisA 包含 12 类物体，共 10821 幅图像，其中正常图像 9621 幅、异常图像 1200 幅。其场景覆盖 PCB 等复杂结构、同一画面内的多个实例，以及较对齐的单实例物体。划痕、破裂等表面缺陷与错位、缺件等结构变化并存，能够补充对复杂布局和局部异常的考察\cite[\S4]{zou2022visa}。官方提供单类与双类等协议；其中单类划分的正常训练图像为 8659 幅，测试图像为 962 幅正常图像与 1200 幅异常图像。该数字由官方 \texttt{split\_csv/1cls.csv} 逐行统计，而非把全数据集总数当作测试集规模。\footnote{官方数据与划分说明：\url{https://github.com/amazon-science/spot-diff}。本稿核对了单类划分文件；统计结果与 A、C 的实验记录一致。}
+
+\begin{table}[htbp]
+\centering\small
+\caption{两个主要数据集的原始单类划分。跨数据集辅助训练另按各论文记录。}
+\label{tab:d-datasets}
+\begin{tabularx}{\linewidth}{lrrrY}
+\toprule
+数据集 & 类别数 & 正常训练 & 测试正常/异常 & 场景与标注\\
+\midrule
+MVTec AD & 15 & 3629 & 467/1258 & 物体与纹理；异常区域像素掩码\\
+VisA 1-class & 12 & 8659 & 962/1200 & 复杂结构、多实例及单实例；图像与像素标签\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{官方划分与跨数据集零样本协议}
+原始单类异常检测允许模型从目标产品的正常训练图像学习外观；本文讨论的跨数据集零样本定位则从其他数据集学习任务相关表示，再到目标集评价。两者对训练数据的要求不同。例如，FE-CLIP 在以 MVTec AD 为目标时使用 VisA 的 \texttt{test} 部分进行辅助训练，反方向则使用 MVTec AD 的 \texttt{test} 部分。这些源数据包含正常和异常标签，像素掩码也参与监督\cite[\S3.5、\S4.2]{gong2025feclip}。这里的 \texttt{test} 是源数据在原始基准中的划分名称，不表示模型用当前目标集训练。实验记录必须同时写出数据集、划分及其源域或目标域角色。
+
+零样本条件还涉及目标数据在梯度训练之外的用途。本文将目标参与梯度训练、模型或检查点选择与早停、提示及其他超参数选择、测试时适配分别登记。仅用目标掩码计算固定模型的评价指标属于评估；按该指标从多个权重中挑选最佳检查点，则引入了目标标注反馈。固定生成器对当前图像计算动态提示也需与推理时优化参数区分。论文未披露的环节记为“未说明”，查阅尚未完成的字段记为“待核对”，不能从跨集训练或骨干冻结推断其余环节均未使用目标数据。
+
+\subsection{像素级指标及其解释}
+设像素的异常分数为 $s_i$、真实标签为 $y_i\in\{0,1\}$，阈值为 $t$。根据分数得到预测集合后，可计算真正例、假正例与假负例。像素级 AUROC 对不同阈值下的真正例率和假正例率形成的曲线积分：
+\begin{equation}
+ \mathrm{TPR}(t)=\frac{\mathrm{TP}(t)}{\mathrm{TP}(t)+\mathrm{FN}(t)},\quad
+ \mathrm{FPR}(t)=\frac{\mathrm{FP}(t)}{\mathrm{FP}(t)+\mathrm{TN}(t)}.
+\end{equation}
+它评价异常像素相对正常像素的排序，通常不要求预先固定部署阈值。但当正常像素远多于异常像素时，较低的 FPR 仍可能对应相当数量的误检；因此 AUROC 较高不等于缺陷区域的预测精度也较高。VisA 原文据此同时使用 ROC 与 PR 相关评价\cite[\S1、\S5.1]{zou2022visa}。
+
+精确率和召回率分别为 $\mathrm{P}=\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$ 与 $\mathrm{R}=\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$。常见 AP 按召回率增量加权精确率，即 $\mathrm{AP}=\sum_k(R_k-R_{k-1})P_k$。AP 更直接呈现召回异常像素时伴随的误检，但会随正类占比及汇总范围改变。还应区分 AP 与采用梯形积分的 PR-AUC：VisA 官方实现报告 \texttt{metrics.auc(recall, precision)}，不能据此把所有后续论文的 AP 都视为同一实现。图像级 AP 与像素级 AP 的标签单位不同，本稿只将后者填入定位比较表。
+
+对真实异常连通区域集合 $\mathcal{R}$，阈值 $t$ 下的区域平均重叠可写为
+\begin{equation}
+ \mathrm{PRO}(t)=\frac{1}{|\mathcal{R}|}
+ \sum_{R\in\mathcal{R}}\frac{|R\cap\widehat{M}(t)|}{|R|}.
+\end{equation}
+每个区域在此平均中占相同权重，区别于按所有像素统一计数。若对 PRO--FPR 曲线在 $[0,\alpha]$ 积分并归一化，则得到一种 AUPRO 定义：
+$\mathrm{AUPRO}_{\alpha}=\alpha^{-1}\int_0^{\alpha}\mathrm{PRO}(u)\,\mathrm{d}u$。
+这是说明积分口径的通式；Bayes-PFL 与 FE-CLIP 的结果表沿用原文名称 PRO，当前证据未明确其积分上限和归一化，故不替其补写固定的 $\alpha$，也不默认两个 PRO 数值完全可比。
+
+AdaCLIP 还报告像素 max-F1，即在扫描阈值中取 $2\mathrm{P}\mathrm{R}/(\mathrm{P}+\mathrm{R})$ 的最大值\cite[表~1]{cao2024adaclip}。它是评价用的最优阈值摘要，不能直接代表部署时已选定阈值的效果。数据集汇总还应明确：是否先展平每类全部评估像素，再对类别宏平均；是否纳入正常图像；以及多次运行如何平均。VisA 官方评价明确纳入正常样本，FE-CLIP 说明对五次运行及各子数据集进行平均。其余方法依各自证据记录，不能将全体像素合并后的微平均与类别宏平均混用。
