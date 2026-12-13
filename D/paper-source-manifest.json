@@ -1,0 +1,72 @@
+[
+  {
+    "name": "mvtec",
+    "url": "https://openaccess.thecvf.com/content_CVPR_2019/papers/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.pdf",
+    "sha256": "5fd70366e9c0b1b3574b236ee7d83bfd5e7cd8f55394ad6e9e33dfb0959a85ea",
+    "pages": 9,
+    "status": "downloaded"
+  },
+  {
+    "name": "visa",
+    "url": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136900389.pdf",
+    "status": "downloaded",
+    "sha256": "e9fd0ac5faa4b51b32fcd2c56520239cd5189f414a6808e19e8f9eb56b121bac",
+    "pages": 17
+  },
+  {
+    "name": "adaclip",
+    "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/05096.pdf",
+    "status": "downloaded",
+    "sha256": "ff3e19c3796818ad2c707681a8b84efaf9d2201922e8bbbc6d82dcd8343d2942",
+    "pages": 18
+  },
+  {
+    "name": "bayespfl",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Qu_Bayesian_Prompt_Flow_Learning_for_Zero-Shot_Anomaly_Detection_CVPR_2025_paper.pdf",
+    "sha256": "473d260a81101f9b1db5101a130db156964161f96bdcf8ccb963db226ede1911",
+    "pages": 11,
+    "status": "downloaded"
+  },
+  {
+    "name": "bayespfl_supp",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/supplemental/Qu_Bayesian_Prompt_Flow_CVPR_2025_supplemental.pdf",
+    "sha256": "4a0208a40ea7b2613fde250b10cdc75d5f003c3b3b23bf5bc32c4781195bc37c",
+    "pages": 18,
+    "status": "downloaded"
+  },
+  {
+    "name": "aaclip",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Ma_AA-CLIP_Enhancing_Zero-Shot_Anomaly_Detection_via_Anomaly-Aware_CLIP_CVPR_2025_paper.pdf",
+    "sha256": "31b14952b7739d0090645a2a7233020abab0e47431681ffaf87ce0bbeece44d6",
+    "pages": 11,
+    "status": "downloaded"
+  },
+  {
+    "name": "feclip",
+    "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Gong_FE-CLIP_Frequency_Enhanced_CLIP_Model_for_Zero-Shot_Anomaly_Detection_and_ICCV_2025_paper.pdf",
+    "sha256": "e03be25a98f7f8e0df5cdbacb427906c9a07efc5610a90c879afda9d349d577c",
+    "pages": 11,
+    "status": "downloaded"
+  },
+  {
+    "name": "feclip_supp",
+    "url": "https://openaccess.thecvf.com/content/ICCV2025/supplemental/Gong_FE-CLIP_Frequency_Enhanced_ICCV_2025_supplemental.pdf",
+    "sha256": "2a82db209f576063492caa5f8e55c1d443c36d1f10b7db4364fe997fff2efbd5",
+    "pages": 3,
+    "status": "downloaded"
+  },
+  {
+    "name": "moeclip",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Park_MoECLIP_Patch-Specialized_Experts_for_Zero-shot_Anomaly_Detection_CVPR_2026_paper.pdf",
+    "sha256": "34286d960abb05fa25c45236cf50ad6a713b9a58e97b9a5b766c32a0189f5140",
+    "pages": 11,
+    "status": "downloaded"
+  },
+  {
+    "name": "moeclip_supp",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Park_MoECLIP_Patch-Specialized_Experts_CVPR_2026_supplemental.pdf",
+    "sha256": "e001d1eb2180cd149894c859adbd2a319d7c704e2fd3bb7ad5cdef253afb8cc8",
+    "pages": 18,
+    "status": "downloaded"
+  }
+]
