@@ -1,0 +1,14 @@
+﻿claim_id,claim,evidence,evidence_location,status,caveat_or_boundary
+C1,五篇方法主结果均在梯度训练阶段排除了目标类别,AdaCLIP、Bayes-PFL 采用跨集辅助训练；AA-CLIP 在 VisA/MVTec 间交换辅助源；FE-CLIP 以对方 test 数据训练；MoECLIP 以 VisA/MVTec 互为辅助源,D results-original.csv；A3/B/C/D 固定提交,已核实,这只证明目标类别不参与辅助训练，不证明目标数据未参与选模/调参
+C2,AdaCLIP 公开训练脚本使用目标 test 像素掩码按 max-F1 选择检查点,公开train.py按目标指标刷新_best.pth；MVTec和VisA两条工业配置均将测试划分传入评估,A3 adaclip-handoff/reading，fa9253d,已核实（代码路径）,论文主表没有说明权重是否来自该路径；不能直接把代码行为归给表1
+C3,Bayes-PFL 公开训练使用目标 test 子集更新快照并决定早停,阶段1按像素AP更新EMA辅助快照，阶段2按图像AP更新快照并早停；MVTec/VisA各有5个目标类别被读取,B B-Bayes-PFL-reading.md，4054e8d,已核实（代码路径）,论文主表检查点/早停流程未说明，代码与主表权重的对应关系未知
+C4,AA-CLIP公开测试逐权重用目标标注评分，但不自动选择最佳权重,test.py逐个权重评估；无按目标指标自动保留最佳权重的路径,C C-aa-clip-reading.md，b9a4a3f,已核实（代码路径）,不能由逐权重评分推断主表一定使用目标集选模
+C5,MoECLIP在MVTec AD测试集上选择专家数K=4,图6比较K=1..8，正文称empirically set K=4为最佳；补充还比较其他目标基准配置,MoECLIP 主文 p.8 图6；D source-audit 29c7030,已核实,MVTec结果存在目标反馈风险；VisA结果中K来自MVTec，但其他配置是否使用目标基准仍不明确
+C6,提示学习、文本对齐和局部视觉增强均能在论文内消融中改善定位,AdaCLIP混合提示工业像素max-F1 45.9→50.2；AA-CLIP像素AUROC 88.9→92.7；FE-CLIP MVTec AUROC/PRO 89.0/85.1→92.6/88.3；MoECLIP去FOFS/ETF 91.6 vs完整92.5,AdaCLIP p.12表3；AA-CLIP p.7表3；FE-CLIP p.7表3；MoECLIP p.8表2,已核实,均为论文内特定配置消融，不含误差条或按尺寸/类别分层，不能直接外推跨论文排名
+C7,同一方法在不同论文或重训中数值不同,AdaCLIP MVTec AUROC 86.8/88.7/89.7；AA-CLIP VisA 95.5→94.7；Bayes-PFL VisA95.6/29.8→95.5/29.2（MoECLIP同文对照，官方权重评测）,AdaCLIP p.10；Bayes-PFL p.6；MoECLIP p.6；AA-CLIP p.7,已核实,差异可能来自辅助预算、权重、提示、评测脚本、后处理；不能据此断言原文错误或某组件优劣
+C8,辅助预算会系统性改变零样本结果,AA-CLIP 2/16/64/full：MVTec 91.0/91.2/91.6/91.9，VisA 93.4/93.8/94.0/95.5,AA-CLIP 表1 p.7；D comparability-for-E 29c7030,已核实,shot是辅助集每类样本数，不是目标域few-shot；增量未给误差条
+C9,AUROC与AP会给出相反的方法相对排序,MoECLIP相对Bayes-PFL：MVTec AUROC +0.6、AP -2.7；VisA AUROC +0.1、AP -3.1,MoECLIP 表1 p.6；D comparability-for-E 29c7030,已核实,属同文对照；保留官方权重与自训练来源差异，未按缺陷尺寸或类别分层
+C10,指标实现差异会阻碍跨论文比较,VisA官方metrics.py用PR曲线梯形积分；FE/Bayes的PRO积分上限/归一化未说明；AA-CLIP按类使用目标预测极值归一化；MoECLIP论文与公开实现测试聚合有差异,VisA p.12；D source-audit；C AA-CLIP核验；C Section 4 MoECLIP段,已核实/部分未说明,需要统一评测实现后复测；不能把PRO与AP混列，也不能把官方PR-AUC替代后续AP
+RQ1,需在统一源/预算/骨干/输入/种子和严格源域选模下复测，并单列目标反馈对照,C2/C3/C4/C7/C8,E-section8-future.md 8.1,已提出研究问题,当前无本组统一复测或独立目标测试结果
+RQ2,需因子分解三类路线并按缺陷面积、类别和正常图误检分层评价,C6/C9及D对缺少分层/误检统计的说明,E-section8-future.md 8.2,已提出研究问题,需冻结分层规则与运行阈值
+RQ3,需统一PR/AP、PRO、归一化与宏微平均，并区分无标签测试时适配与oracle上界,C10；AdaCLIP动态提示、Bayes逐图采样、MoECLIP动态路由；AdaCLIP目标掩膜提示优化仅作上界,E-section8-future.md 8.3,已提出研究问题,无目标标签适配机制需独立验证，不能与目标掩膜oracle混用
